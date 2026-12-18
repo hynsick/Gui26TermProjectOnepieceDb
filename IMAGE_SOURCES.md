@@ -1,55 +1,45 @@
-# 캐릭터 이미지 출처 및 미확보 목록
+# 원피스 캐릭터 이미지 출처
 
-2026-12-18 기준. 기준 커밋 5a838a3의 기본 캐릭터 37명을 확인했다.
+[AniList ONE PIECE](https://anilist.co/anime/21/)의 GraphQL API에서 2026-12-18에 확인한 image.large 주소를 사용한다. [비상업적 API 사용 조건](https://anilist.gitbook.io/anilist-apiv2-docs/docs/guide/terms-of-use)이 적용된다. 이미지 자체의 재배포 허가를 확인한 것은 아니며 외부 파일은 저장소에 추가하지 않았다. 주소 변경이나 접속 제한으로 표시가 중단될 수 있다.
 
-## 포함된 파일
+기존 [luffy.png](Images/luffy.png)는 루피의 네트워크 로딩 실패 시 사용한다. 최초 업로드 5a838a3에서 유지했으며 별도 라이선스는 미확인이다. 다른 캐릭터는 인터넷 연결이 필요하다.
 
-[Images/luffy.png](Images/luffy.png) · 몽키 D. 루피 · 890×575 PNG. [기존 업로드](https://github.com/hynsick/Gui26TermProjectOnepieceDb/commit/5a838a3d2e2b0ee8ffa7a05ba65878202db4734b)를 그대로 유지했다. 원작자 및 재배포 라이선스는 확인되지 않았다. 별도 사용 허가를 보증하지 않는다.
-
-## 재배포 근거를 확인하지 못한 36명
-
-영문 이름별로 One Piece, illustration, Creative Commons, license, redistribution을 조합해 검색했다. 아래 링크는 검토 후보이며 앱에 복사하거나 새로 연결하지 않았다. 코스프레·피규어 사진은 요청한 캐릭터 그림과 달라 제외했다. 게임 모델이나 팬아트는 원작 캐릭터에 대한 재배포 근거까지 확인되지 않았다.
-
-- 프랑키의 Odyssey 이미지에는 CC BY 4.0 표시와 삭제 심의 안내가 함께 있었다.
-- 샹크스의 Nawak04 그림에는 CC BY-SA 4.0, 니코 로빈의 origamitales 그림에는 CC BY-NC-ND 3.0, 에넬의 MoonArtStudio 그림에는 CC BY-ND 3.0이 표시됐다. [CC 라이선스의 적용 범위](https://creativecommons.org/licenses/by/4.0/)를 고려해 보류했다.
-
-마지막 열은 후보 링크와 별개로 기존 DB 기본 주소를 HttpClient로 요청하고 WPF BitmapDecoder로 검사한 결과다. 브룩은 simkl.net, 나머지는 i.namu.wiki 주소다. 화면 표시와 오프라인 사용은 이 36명 모두 미확인이다.
-
-| 이름 | 검색어 | 검토 링크 | 기존 주소 검사 |
-|---|---|---|---|
-| 롤로노아 조로 | Zoro | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AZoro_Cosplayer_at_Comikaze_2015.jpg>) | HTTP 403 |
-| 나미 | Nami | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ACosplayer_of_Nami%2C_One_Piece_at_PF24_20160508a.jpg>) | HTTP 403 |
-| 우솝 | Usopp | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AAnime_North_2013_-_Usopp_Cosplayer.jpg>) | HTTP 403 |
-| 상디 | Sanji | [검색 후보](<https://commons.wikimedia.org/wiki/File%3A-AMG14_Day_1_Cosplay-_068.jpg>) | HTTP 403 |
-| 토니토니 쵸파 | Chopper | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AIrvin-Irvin-Secko.png>) | HTTP 403 |
-| 니코 로빈 | Nico Robin | [검색 후보](<https://www.deviantart.com/origamitales/art/Nico-Robin-870004614>) | HTTP 403 |
-| 프랑키 | Franky | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AFranky_%28One_Piece_Odyssey%29.png>) | HTTP 403 |
-| 브룩 | Brook | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ACosplayer_of_Brook_from_One_Piece_in_CWT39_20150228.jpg>) | 848px 디코딩 성공 |
-| 샹크스 | Shanks | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AShanksLeRoux.jpg>) | HTTP 403 |
-| 버기 | Buggy | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AAX_2010_-_One_Piece_Cosplayers_-_04.jpg>) | HTTP 403 |
-| 쥬라큘 미호크 | Mihawk | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AAnime_Central_2008_-_Dracule_Mihawk_Cosplayer.jpg>) | HTTP 403 |
-| 아론 | Arlong | [검색 후보](<https://sketchfab.com/3d-models/arlong-park-one-piece-fish-man-island-0928d8621e25460791954b01ac3c2ce7>) | HTTP 403 |
-| 코비 | Koby | [검색 후보](<https://sketchfab.com/3d-models/one-piece-fighting-path-koby-fcd89e0bbf1542cc8aa73cc9fe36b2e2>) | HTTP 403 |
-| 네펠타리 비비 | Vivi | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ANami_%26_Vivi_P1.jpg>) | HTTP 403 |
-| 크로커다일 | Crocodile | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AOtakon_2013_-_Baroque_Works_Cosplayers.jpg>) | HTTP 403 |
-| 포트거스 D. 에이스 | Ace | [검색 후보](<https://www.deviantart.com/arlond94/art/Luffy-y-Ace-876900131>) | HTTP 403 |
-| 에넬 | Enel | [검색 후보](<https://www.deviantart.com/moonartstudio/art/Enel-%28One-Piece%29-320290010>) | HTTP 403 |
-| 로브 루치 | Rob Lucci | [검색 후보](<https://myfigurecollection.net/picture/4827385>) | HTTP 403 |
-| 아이스버그 | Iceburg | [검색 후보](<https://myfigurecollection.net/picture/1708416>) | HTTP 403 |
-| 겟코 모리아 | Gecko Moria | [검색 후보](<https://sketchfab.com/3d-models/one-piece-gecko-moria-ac68a8eddccf4c8f9b360882d798be35>) | HTTP 403 |
-| 페로나 | Perona | [검색 후보](<https://commons.wikimedia.org/wiki/File%3APerona_Cosplayer_at_NatsuCon_2014.jpg>) | HTTP 403 |
-| 보아 행콕 | Boa Hancock | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ABoa_Hancock_%2824411503569%29.jpg>) | HTTP 403 |
-| 징베 | Jinbe | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AStatue_repr%C3%A9sentant_Jinbe%2C_personnage_du_manga_One_Piece%2C_expos%C3%A9e_au_mus%C3%A9e_Gr%C3%A9vin%2C_%C3%A0_Paris.jpg>) | HTTP 403 |
-| 트라팔가 로 | Trafalgar Law | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ATrafalgar_Law_Cosplayer_at_Anime_Los_Angeles_2016.jpg>) | HTTP 403 |
-| 유스타스 키드 | Eustass Kid | [검색 후보](<https://sketchfab.com/3d-models/eustass-kid-b690aed237ce4573bc47287c1acdab03>) | HTTP 403 |
-| 실버즈 레일리 | Rayleigh | [검색 후보](<https://myfigurecollection.net/picture/1320619>) | HTTP 403 |
-| 마젤란 | Magellan | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AAX_-_One_Piece_-_Magellan.jpg>) | HTTP 403 |
-| 엠포리오 이반코프 | Ivankov | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ACosplayer_of_Emporio_Ivankov_from_One_Piece_in_FF25_20150201.jpg>) | HTTP 403 |
-| 에드워드 뉴게이트 | Whitebeard | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AAX_2010_-_One_Piece_-_White_Beard.jpg>) | HTTP 403 |
-| 마르코 | Marco | [검색 후보](<https://myfigurecollection.net/picture/1809263>) | HTTP 403 |
-| 마셜 D. 티치 | Blackbeard | [검색 후보](<https://commons.wikimedia.org/wiki/File%3AOtakon_2013_-_Blackbeard_Cosplayer.jpg>) | HTTP 403 |
-| 몽키 D. 가프 | Garp | [검색 후보](<https://sketchfab.com/3d-models/monkey-d-garp-8c32b918778b41178b9a965d6a25ff61>) | HTTP 403 |
-| 센고쿠 | Sengoku | [검색 후보](<https://sketchfab.com/3d-models/one-piece-bounty-rush-sengoku-158dd5f54ab8414db4016c37923b962a>) | HTTP 403 |
-| 사카즈키 | Akainu | [검색 후보](<https://sketchfab.com/3d-models/fleet-admiral-sakazuki-akainu-3226c37be17a46369f395cca4b5c0973>) | HTTP 403 |
-| 쿠잔 | Aokiji | [검색 후보](<https://sketchfab.com/3d-models/kuzan-aokiji-3fb5f33faf1a49c0b9fcf13c749f5581>) | HTTP 403 |
-| 볼사리노 | Kizaru | [검색 후보](<https://commons.wikimedia.org/wiki/File%3ACosplay_of_Kozuki_Momonosuke%2C_Kizaru%2C_Gol_D._Roger%2C_and_Whitebeard_from_One_Piece_at_Made_in_Asia_2023.jpg>) | HTTP 403 |
+| 캐릭터 | AniList | 이미지 |
+|---|---|---|
+| 몽키 D. 루피 | [Luffy Monkey](https://anilist.co/character/40) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b40-MNypXsxSRb1R.png) |
+| 롤로노아 조로 | [Zoro Roronoa](https://anilist.co/character/62) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b62-S7oAeA9WInjV.png) |
+| 나미 | [Nami](https://anilist.co/character/723) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b723-vp5hPptgnNEC.png) |
+| 우솝 | [Usopp](https://anilist.co/character/724) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b724-GFGgI9AJQkfy.jpg) |
+| 상디 | [Sanji](https://anilist.co/character/305) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b305-6lisPmHtCnLT.png) |
+| 토니토니 쵸파 | [Chopper Tony Tony](https://anilist.co/character/309) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b309-H64NhbJ2ywIQ.jpg) |
+| 니코 로빈 | [Robin Nico](https://anilist.co/character/61) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b61-ywXUyyocEEqt.png) |
+| 프랑키 | [Franky](https://anilist.co/character/64) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/n64-ChX6ZzHHjXqA.png) |
+| 브룩 | [Brook](https://anilist.co/character/5627) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b5627-av8oD3zhKvDl.png) |
+| 샹크스 | [Shanks](https://anilist.co/character/727) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b727-wUJx7M1z5xON.png) |
+| 버기 | [Buggy](https://anilist.co/character/725) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/n725-g04AaiaK5f9B.png) |
+| 쥬라큘 미호크 | [Dracule Mihawk](https://anilist.co/character/2064) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/n2064-OpnF4nLi6bvL.png) |
+| 아론 | [Arlong](https://anilist.co/character/4887) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b4887-hMOqSSpR5jFc.jpg) |
+| 코비 | [Koby](https://anilist.co/character/12361) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b12361-H0SmgKxZ9T61.png) |
+| 네펠타리 비비 | [Vivi Nefertari](https://anilist.co/character/726) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b726-DqAIpscMuYYx.png) |
+| 크로커다일 | [Crocodile](https://anilist.co/character/2749) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b2749-e8ebEBN1SlS2.png) |
+| 포트거스 D. 에이스 | [Ace Portgas](https://anilist.co/character/2072) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b2072-Lc6jEdsueJUK.jpg) |
+| 에넬 | [Enel](https://anilist.co/character/1541) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b1541-6c8RouunoL88.jpg) |
+| 로브 루치 | [Lucci Rob](https://anilist.co/character/5677) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b5677-ZrZunVe7Kq5P.png) |
+| 아이스버그 | [Iceburg](https://anilist.co/character/5750) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b5750-Li0UhhHyfGtL.jpg) |
+| 겟코 모리아 | [Moria Gecko](https://anilist.co/character/7454) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b7454-WN77wNFvGtp8.png) |
+| 페로나 | [Perona](https://anilist.co/character/7467) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b7467-0xxnaxQGfhkY.jpg) |
+| 보아 행콕 | [Hancock Boa](https://anilist.co/character/16342) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b16342-kVOF6V5Q94go.png) |
+| 징베 | [Jinbe](https://anilist.co/character/18938) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b18938-yZANEfjsVhW4.png) |
+| 트라팔가 로 | [Law Trafalgar](https://anilist.co/character/13767) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b13767-U604OJN9dxCn.jpg) |
+| 유스타스 키드 | [Kid Eustass](https://anilist.co/character/14989) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b14989-uykLqnBTdAc2.jpg) |
+| 실버즈 레일리 | [Rayleigh Silvers](https://anilist.co/character/17142) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b17142-OXOpztWZIE2A.png) |
+| 마젤란 | [Magellan](https://anilist.co/character/22618) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b22618-ki6mxLc2f9Tm.png) |
+| 엠포리오 이반코프 | [Ivankov Emporio](https://anilist.co/character/22646) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/22646.jpg) |
+| 에드워드 뉴게이트 | [Newgate Edward](https://anilist.co/character/2751) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b2751-NnzW0N2vCTjX.jpg) |
+| 마르코 | [Marco](https://anilist.co/character/9323) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b9323-tGArly93xBZv.png) |
+| 마셜 D. 티치 | [Teach Marshall](https://anilist.co/character/3331) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b3331-7ZJDc4BNv9Yp.jpg) |
+| 몽키 D. 가프 | [Garp](https://anilist.co/character/8064) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b8064-dPltKaZ8RAsj.jpg) |
+| 센고쿠 | [Sengoku](https://anilist.co/character/13018) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b13018-kJjHsIg6Zw7Q.png) |
+| 사카즈키 | [Sakazuki](https://anilist.co/character/22687) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b22687-tCQVpj6wZhRk.jpg) |
+| 쿠잔 | [Kuzan](https://anilist.co/character/2752) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b2752-0ENS2a39muDz.png) |
+| 볼사리노 | [Borsalino](https://anilist.co/character/21093) | [원본](https://s4.anilist.co/file/anilistcdn/character/large/b21093-Pc4kOjUn3ZkZ.png) |
