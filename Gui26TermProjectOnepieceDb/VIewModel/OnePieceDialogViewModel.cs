@@ -87,7 +87,7 @@ public partial class OnePieceDialogViewModel : ObservableObject
         }
 
         Result = new OnePiece(
-            Id: 0,
+            Id: _id,
             Name: Name.Trim(),
             Nickname: TrimOrNull(Nickname),
             Affiliation: Affiliation.Trim(),
