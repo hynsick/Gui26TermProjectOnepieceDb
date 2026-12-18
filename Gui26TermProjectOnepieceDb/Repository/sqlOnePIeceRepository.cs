@@ -224,4 +224,33 @@ public sealed class SqlOnePieceRepository : IOnePieceRepository
         cmd.Parameters.AddWithValue("@id", id);
         cmd.ExecuteNonQuery();
     }
+    public void Update(OnePiece onePiece)
+    {
+        using SqliteConnection conn = Open();
+        using SqliteCommand cmd = new("""
+        UPDATE OnePieces
+        SET Name = @name, Nickname = @nickname, Affiliation = @affiliation,
+            Origin = @origin, DevilFruit = @devilFruit, Bounty = @bounty,
+            FirstAppearanceArc = @firstAppearanceArc, Description = @description,
+            ImageUrl = @imageUrl
+        WHERE Id = @id;
+        """, conn);
+
+        BindCharacterParameters(cmd, onePiece);
+        cmd.Parameters.AddWithValue("@id", onePiece.Id);
+        cmd.ExecuteNonQuery();
+    }
+    private static void BindCharacterParameters(SqliteCommand cmd, OnePiece onePiece)
+    {
+        cmd.Parameters.AddWithValue("@name", onePiece.Name);
+        cmd.Parameters.AddWithValue("@nickname", (object?)onePiece.Nickname ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@affiliation", onePiece.Affiliation);
+        cmd.Parameters.AddWithValue("@origin", (object?)onePiece.Origin ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@devilFruit", onePiece.DevilFruit);
+        cmd.Parameters.AddWithValue("@bounty", (object?)onePiece.Bounty ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@firstAppearanceArc", (object?)onePiece.FirstAppearanceArc ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@description", (object?)onePiece.Description ?? DBNull.Value);
+        cmd.Parameters.AddWithValue("@imageUrl", (object?)onePiece.ImageUrl ?? DBNull.Value);
+    }
+
 }

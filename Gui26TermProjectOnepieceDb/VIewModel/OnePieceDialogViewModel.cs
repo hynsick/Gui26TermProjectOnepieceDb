@@ -48,6 +48,9 @@ public partial class OnePieceDialogViewModel : ObservableObject
     [ObservableProperty] private string? _imageUrl;
     [ObservableProperty] private string? _description;
     [ObservableProperty] private string _errorMessage = "";
+    
+    public string ConfirmText { get; }
+    public string DialogTitle => $"캐릭터 {ConfirmText}";
 
     private bool CanOk() =>
         !string.IsNullOrWhiteSpace(Name) &&
@@ -104,4 +107,29 @@ public partial class OnePieceDialogViewModel : ObservableObject
 
     private static string? TrimOrNull(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    private readonly int _id;
+
+    public OnePieceDialogViewModel(OnePiece? existing = null)
+    {
+        if (existing is null)
+            return;
+
+        _id = existing.Id;
+        Name = existing.Name;
+        Nickname = existing.Nickname;
+        Affiliation = existing.Affiliation;
+        Origin = existing.Origin;
+        DevilFruit = existing.DevilFruit;
+        BountyText = existing.Bounty?.ToString(CultureInfo.InvariantCulture);
+        FirstAppearanceArc = existing.FirstAppearanceArc;
+        Description = existing.Description;
+        ImageUrl = existing.ImageUrl;
+        ConfirmText = existing is null ? "추가" : "수정";
+
+        if (!Affiliations.Contains(existing.Affiliation))
+            Affiliations = [.. Affiliations, existing.Affiliation];
+
+        if (existing.FirstAppearanceArc is { } arc && !AppearanceArcs.Contains(arc))
+            AppearanceArcs = [.. AppearanceArcs, arc];
+    }
 }

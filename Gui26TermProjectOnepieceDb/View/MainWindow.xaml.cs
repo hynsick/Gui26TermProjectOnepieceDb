@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using Gui26TermProjectOnepieceDb.Model;
 using Gui26TermProjectOnepieceDb.Repository;
 
@@ -19,9 +19,9 @@ public partial class MainWindow : Window
     }
     
 
-    private OnePiece? ShowOnePieceDialog()
+    private OnePiece? ShowOnePieceDialog(OnePiece? existing)
     {
-        var dialogViewModel = new OnePieceDialogViewModel();
+        var dialogViewModel = new OnePieceDialogViewModel(existing);
         var dialog = new OnePieceDlg(dialogViewModel)
         {
             Owner = this

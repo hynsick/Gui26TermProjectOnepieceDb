@@ -9,6 +9,7 @@ namespace Gui26TermProjectOnepieceDb.Repository
     {
         List<OnePiece> GetAll();
         void Add(OnePiece onePiece);
+        void Update(OnePiece onePiece);
         void Remove(int id);
 
     }

@@ -9,7 +9,7 @@ namespace Gui26TermProjectOnepieceDb;
 
 public partial class OnePieceViewModel(
     IOnePieceRepository repository,
-    Func<OnePiece?> showDialog
+    Func<OnePiece?,OnePiece?> showDialog
 ) : ObservableObject
 {
     [ObservableProperty]
@@ -17,7 +17,7 @@ public partial class OnePieceViewModel(
         new(repository.GetAll());
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(RemoveCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RemoveCommand), nameof(EditCommand))]
     private OnePiece? _selectedOP;
 
     private void Reload()
@@ -28,14 +28,16 @@ public partial class OnePieceViewModel(
     [RelayCommand]
     private void Add()
     {
-        OnePiece? newOnePiece = showDialog();
+        OnePiece? newOnePiece = showDialog(null);
 
         if (newOnePiece is null)
             return;
+       
 
         repository.Add(newOnePiece);
         Reload();
     }
+
 
     private bool HasSelection() => SelectedOP is not null;
 
@@ -48,5 +50,19 @@ public partial class OnePieceViewModel(
         repository.Remove(item.Id);
         SelectedOP = null;
         Reload();
+    }
+    [RelayCommand(CanExecute = nameof(HasSelection))]
+    private void Edit()
+    {
+        if (SelectedOP is not { } selected)
+            return;
+
+        OnePiece? updated = showDialog(selected);
+        if (updated is null)
+            return;
+
+        repository.Update(updated);
+        Reload();
+        SelectedOP = OnePiece.FirstOrDefault(character => character.Id == updated.Id);
     }
 }
