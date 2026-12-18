@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Gui26TermProjectOnepieceDb.Model;
 using System;
@@ -87,7 +87,7 @@ public partial class OnePieceDialogViewModel : ObservableObject
         }
 
         Result = new OnePiece(
-            Id: 0,
+            Id: _id,
             Name: Name.Trim(),
             Nickname: TrimOrNull(Nickname),
             Affiliation: Affiliation.Trim(),
@@ -111,6 +111,7 @@ public partial class OnePieceDialogViewModel : ObservableObject
 
     public OnePieceDialogViewModel(OnePiece? existing = null)
     {
+        ConfirmText = existing is null ? "추가" : "수정";
         if (existing is null)
             return;
 
@@ -124,7 +125,6 @@ public partial class OnePieceDialogViewModel : ObservableObject
         FirstAppearanceArc = existing.FirstAppearanceArc;
         Description = existing.Description;
         ImageUrl = existing.ImageUrl;
-        ConfirmText = existing is null ? "추가" : "수정";
 
         if (!Affiliations.Contains(existing.Affiliation))
             Affiliations = [.. Affiliations, existing.Affiliation];
